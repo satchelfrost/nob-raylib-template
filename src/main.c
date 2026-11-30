@@ -81,12 +81,16 @@ typedef enum {
 } New_Shape_Substate;
 
 typedef struct {
-    Vector2 *items;
+    Vector2 position;
+    float timestamp;
+    float time_fraction;
+} Sample;
+
+typedef struct {
+    Sample *items;
     size_t count;
     size_t capacity;
 } Samples;
-
-typedef Samples Vectors;
 
 typedef enum {
     GESTURE_SQUARE,
@@ -100,6 +104,8 @@ typedef enum {
     GESTURE_SCRIBBLE,
     GESTURE_COUNT,
 } Gesture_Type;
+
+typedef struct {Vector2 *items; size_t count; size_t capacity; } Vectors;
 
 typedef struct {
     Gesture_Type type;
@@ -140,10 +146,9 @@ static struct {
     } panel;
 
     // assignment 3 additions
-    bool sampling;
     Samples samples;
     bool lassoing;
-    Samples lasso;
+    Vectors lasso;
     bool training;
     Gesture_Type gesture_training_index;
     Draw_Gesture current_gesture;
@@ -160,40 +165,143 @@ float get_path_length(Samples samples)
     float path_length = 0;
 
     for (size_t i = 1; i < samples.count; i++)
-        path_length += Vector2Length(Vector2Subtract(samples.items[i], samples.items[i-1]));
+        path_length += Vector2Distance(samples.items[i].position, samples.items[i-1].position);
 
     return path_length;
 }
 
-bool resample_between_points(Samples samples, Draw_Gesture *gesture, bool is_template)
+float get_path_time(Samples samples)
 {
-    // Note: I'm going to use variables directly from the paper:
+    if (samples.count < 2) return 0.0f;
+    return samples.items[samples.count - 1].timestamp - samples.items[0].timestamp;
+}
+
+bool penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_template)
+{
+    // Note: I'm going to use variables directly from the paper titled:
     // "Penny Pincher: A Blazing Fast, Highly Accurate $-Family Recognizer",
     // specifically the last page where the psuedocode is described */
-    if (samples.count < 2 || samples.count < RESAMPLE_COUNT) return false;
+    if (samples->count < 2 || samples->count < RESAMPLE_COUNT) return false;
 
-    float path_length = get_path_length(samples);
-
-    float I = path_length/(RESAMPLE_COUNT - 1);
+    float I = get_path_length(*samples)/(RESAMPLE_COUNT - 1);
     float D = 0.0f;
-    Vector2 prev = samples.items[0];
+    Sample prev = samples->items[0];
     da_append(&gesture->resamples, prev);
 
-    for (size_t i = 1; i < samples.count; i++) {
-        Vector2 diff = Vector2Subtract(samples.items[i], samples.items[i-1]);
+    for (size_t i = 1; i < samples->count; i++) {
+        Vector2 diff = Vector2Subtract(samples->items[i].position, samples->items[i-1].position);
         float d = Vector2Length(diff);
-        if ((D + d) >= I || i == samples.count - 1) {
-            Vector2 q = Vector2Add(samples.items[i-1], Vector2Scale(diff, (I-D)/d));
-            Vector2 r = Vector2Subtract(q, prev);
-            if (is_template) r = Vector2Scale(r, 1/Vector2Length(r));
+        if ((D + d) >= I || i == samples->count - 1) {
+            Sample q = {0};
+            q.position = Vector2Add(samples->items[i-1].position, Vector2Scale(diff, (I-D)/d));
+            Vector2 r = Vector2Subtract(q.position, prev.position);
+            if (is_template) r = Vector2Normalize(r);
             D = 0;
             prev = q;
             da_append(&gesture->vectors, r);
             da_append(&gesture->resamples, q);
+
+            if (i == samples->count - 1) {
+                // on the last sample include the last point
+                da_append(&gesture->resamples, samples->items[i]);
+                r = Vector2Subtract(samples->items[i].position, prev.position);
+                if (is_template) r = Vector2Normalize(r);
+                da_append(&gesture->vectors, r);
+                break;
+            } else {
+                // add blank sample to the end to make space for q
+                Sample sample = {0};
+                da_append(samples, sample);
+
+                // we need to insert q in between i and i-1
+                //  0 1 2 3 4 5 6 7
+                // [a b c d e f g _]
+                //    ^ ^         ^
+                //    | i         j
+                //   i-1
+                for (size_t j = samples->count - 1; j >= i; j--)
+                    samples->items[j] = (j == i) ? q : samples->items[j-1];
+            }
         } else {
             D += d;
         }
     }
+
+    printf("vectors and resamples count %zu\n", gesture->vectors.count);
+
+    return true;
+}
+
+bool einstein_penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_template)
+{
+    // Note: this is my algorithm which builds on "Penny Pincher" with a time element
+    if (samples->count < 2 || samples->count < RESAMPLE_COUNT) return false;
+
+    float I = get_path_length(*samples)/(RESAMPLE_COUNT - 1);
+    float D = 0.0f;
+    float total_time = get_path_time(*samples);
+    float Dt = 0.0f;
+    Sample prev = samples->items[0];
+    da_append(&gesture->resamples, prev);
+
+    float sum = 0;
+
+    for (size_t i = 1; i < samples->count; i++) {
+        Sample s0 = samples->items[i-1];
+        Sample s1 = samples->items[i];
+
+        Vector2 diff = Vector2Subtract(s1.position, s0.position);
+        float d = Vector2Length(diff);
+        float dt = s1.timestamp - s0.timestamp;
+        float scale_factor   = (I-D)/d;
+        float adjusted_time  = dt*scale_factor;
+        float time_fraction = (Dt + adjusted_time)/total_time;
+        if ((D + d) >= I || i == samples->count - 1) {
+            Sample q = {0};
+            q.position  = Vector2Add(s0.position, Vector2Scale(diff, scale_factor));
+            q.timestamp = s0.timestamp + adjusted_time;
+            q.time_fraction = time_fraction;
+            sum += time_fraction;
+
+            printf("time fraction %f\n", q.time_fraction);
+
+            Vector2 r = Vector2Subtract(q.position, prev.position);
+            if (is_template) r = Vector2Normalize(r);
+            D = 0;
+            Dt = 0;
+            prev = q;
+            da_append(&gesture->vectors, r);
+            da_append(&gesture->resamples, q);
+
+            if (i == samples->count - 1) {
+                // on the last sample include the last point
+                da_append(&gesture->resamples, samples->items[i]);
+                r = Vector2Subtract(s1.position, prev.position);
+                if (is_template) r = Vector2Normalize(r);
+                da_append(&gesture->vectors, r);
+                break;
+            } else {
+                // add blank sample to the end to make space for q
+                Sample sample = {0};
+                da_append(samples, sample);
+
+                // we need to insert q in between i and i-1
+                //  0 1 2 3 4 5 6 7
+                // [a b c d e f g _]
+                //    ^ ^         ^
+                //    | i         j
+                //   i-1
+                for (size_t j = samples->count - 1; j >= i; j--)
+                    samples->items[j] = (j == i) ? q : samples->items[j-1];
+            }
+        } else {
+            D  += d;
+            Dt += dt;
+        }
+    }
+
+    printf("total time %f, sum time %f\n", total_time, sum);
+    printf("vectors and resamples count %zu\n", gesture->vectors.count);
 
     return true;
 }
@@ -779,6 +887,73 @@ bool shape_inside_lasso(Shape shape)
     return intersection_count%2 != 0;
 }
 
+float lerp(float a, float b, float v)
+{
+    return (b - a)*v + a;
+}
+
+Color lerp_color(Color a, Color b, float v)
+{
+    return (Color) {
+        .r = lerp(a.r, b.r, v),
+        .g = lerp(a.g, b.g, v),
+        .b = lerp(a.b, b.b, v),
+        .a = lerp(a.a, b.a, v),
+    };
+}
+
+Color plasma_color(float value)
+{
+    //     0   1   2   3   4   5   6   7
+    //   |...|...|...|...|...|...|...|...|
+    //  0.0                             1.0
+
+    static Color lut[8] = {
+        { 13,   8, 135, 255 },
+        { 84,   2, 163, 255 },
+        { 139, 10, 165, 255 },
+        { 185, 50, 137, 255 },
+        { 219, 92, 104, 255 },
+        { 244, 136, 73, 255 },
+        { 254, 188, 43, 255 },
+        { 240, 249, 33, 255 },
+    };
+
+    if (value == 1.0f) return lut[7];
+
+    float scaled = 7.0f*value;
+    int idx0 = (int)scaled;
+    int idx1 = idx0 + 1;
+    float v = scaled - (float)idx0;
+    return lerp_color(lut[idx0], lut[idx1], v);
+}
+
+Color viridis_color(float value)
+{
+    //     0   1   2   3   4   5   6   7
+    //   |...|...|...|...|...|...|...|...|
+    //  0.0                             1.0
+
+    static Color lut[8] = {
+        { 68, 1, 84, 255 },
+        { 70, 50, 127, 255 },
+        { 54, 92, 141, 255 },
+        { 39, 127, 142, 255 },
+        { 31, 161, 135, 255 },
+        { 74, 194, 109, 255 },
+        { 159, 218, 58, 255 },
+        { 253, 231, 37, 255 },
+    };
+
+    if (value == 1.0f) return lut[7];
+
+    float scaled = 7.0f*value;
+    int idx0 = (int)scaled;
+    int idx1 = idx0 + 1;
+    float v = scaled - (float)idx0;
+    return lerp_color(lut[idx0], lut[idx1], v);
+}
+
 int main(int argc, char **argv)
 {
     const int width  = 800;
@@ -820,6 +995,7 @@ int main(int argc, char **argv)
             printf("ready to train %s\n", gesture_type_to_str(app.gesture_training_index));
         }
         if (IsKeyPressed(KEY_T) && IsKeyDown(KEY_LEFT_CONTROL)) {
+            TODO("this needs to incorporate time");
             String_Builder sb = {0};
             Saved_Gesture saved_templates[GESTURE_COUNT] = {0};
             da_resize(&sb, sizeof(saved_templates));
@@ -840,30 +1016,25 @@ int main(int argc, char **argv)
         if (IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE)) {
             app.edit_mode = EDIT_MODE_NEW_SHAPE;
             app.new_shape_substate = NEW_SHAPE_SUBSTATE_GESTURE;
+            app.samples.count = 0;
         }
         if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && app.edit_mode != EDIT_MODE_SELECT) {
             app.edit_mode = EDIT_MODE_NEW_SHAPE;
             app.new_shape_substate = NEW_SHAPE_SUBSTATE_LASSO;
         }
-        if (app.new_shape_substate == NEW_SHAPE_SUBSTATE_GESTURE &&
-            IsMouseButtonDown(MOUSE_BUTTON_LEFT) && !app.sampling) {
-            app.sampling = true;
-            app.samples.count = 0;
-        }
-        if (app.new_shape_substate == NEW_SHAPE_SUBSTATE_GESTURE &&
-            IsMouseButtonReleased(MOUSE_BUTTON_LEFT) && app.sampling) {
-            app.sampling = false;
+        if (app.new_shape_substate == NEW_SHAPE_SUBSTATE_GESTURE && IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
             if (app.training) {
                 printf("trained template %s\n", gesture_type_to_str(app.gesture_training_index));
                 Draw_Gesture *g = &app.gesture_templates[app.gesture_training_index];
                 g->vectors.count = 0;
                 g->resamples.count = 0;
-                resample_between_points(app.samples, g, app.training);
+                penny_pincher(&app.samples, g, app.training);
                 app.training = false;
             } else {
                 app.current_gesture.vectors.count = 0;
                 app.current_gesture.resamples.count = 0;
-                resample_between_points(app.samples, &app.current_gesture, app.training);
+                //penny_pincher(&app.samples, &app.current_gesture, app.training);
+                einstein_penny_pincher(&app.samples, &app.current_gesture, app.training);
 
                 float highest_score = -FLT_MAX;
                 Gesture_Type gt = 0;
@@ -928,13 +1099,18 @@ int main(int argc, char **argv)
         }
 
         /* only sample new mouse positions */
-        if (app.sampling) {
+        if (app.new_shape_substate == NEW_SHAPE_SUBSTATE_GESTURE && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
             if (app.samples.count) {
-                Vector2 last = da_last(&app.samples);
-                if (last.x != mouse_pos.x || last.y != mouse_pos.y)
-                    da_append(&app.samples, mouse_pos);
+                Vector2 last_pos = da_last(&app.samples).position;
+                if (last_pos.x != mouse_pos.x || last_pos.y != mouse_pos.y) {
+                    float t = GetTime();
+                    Sample s = {.position = mouse_pos, .timestamp = t};
+                    da_append(&app.samples, s);
+                }
             } else {
-                da_append(&app.samples, mouse_pos);
+                float t = GetTime();
+                Sample s = {.position = mouse_pos, .timestamp = t};
+                da_append(&app.samples, s);
             }
         }
         if (app.lassoing) {
@@ -1295,13 +1471,21 @@ int main(int argc, char **argv)
                     DrawLineV(app.lasso.items[prev], app.lasso.items[i], BLACK);
                 }
             }
-            if (app.new_shape_substate == NEW_SHAPE_SUBSTATE_GESTURE) {
-                for (size_t i = 0; i < app.samples.count; i++)
-                    DrawCircleV(app.samples.items[i], 5, RED);
-                if (0) { // this will show the resample points
+            if (app.new_shape_substate == NEW_SHAPE_SUBSTATE_GESTURE || IsKeyDown(KEY_L)) {
+                for (size_t i = 0; i < app.samples.count; i++) {
+                    DrawCircleV(app.samples.items[i].position, 5, RED);
+                }
+
+                if (1) { // this will show the resample points
+                    //for (size_t i = 0; i < app.current_gesture.resamples.count; i++) {
                     for (size_t i = 0; i < app.current_gesture.resamples.count; i++) {
-                        Vector2 start = app.current_gesture.resamples.items[i];
-                        DrawCircleV(start, 5, BLUE);
+                        float time_fraction = app.current_gesture.resamples.items[i].time_fraction;
+                        Vector2 start = app.current_gesture.resamples.items[i].position;
+                        Color c = ColorFromHSV(360*(time_fraction)+270, 1.0, 1.0);
+                        //Color c = plasma_color(time_fraction);
+                        //Color c = viridis_color(time_fraction);
+                        c.a = 200;
+                        DrawCircleV(start, 5, c);
                         Vector2 end = Vector2Add(start, Vector2Scale(app.current_gesture.vectors.items[i], 1));
                         DrawLineV(start, end, BLACK);
                     }
