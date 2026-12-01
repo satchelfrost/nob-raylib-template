@@ -4,6 +4,7 @@
 #include "rlgl.h"
 #include <time.h>
 #include <float.h>
+#include <stdlib.h>
 
 #include "stb_image_write.h"
 
@@ -17,16 +18,18 @@
 
 #define RESAMPLE_COUNT 30
 #define MAX_GESTURE_VECTORS RESAMPLE_COUNT
+#define MAX_GESTURE_TIME_FRACS RESAMPLE_COUNT
 
 #define MIN(a, b) (a) < (b) ? (a) : (b)
 #define MAX(a, b) (a) > (b) ? (a) : (b)
 
 typedef enum {
     SHAPE_SQUARE,
-    SHAPE_RECTANGLE,
     SHAPE_CIRCLE,
-    SHAPE_ELLIPSE,
     SHAPE_TRIANGLE,
+    SHAPE_SMALL_SQUARE,
+    SHAPE_SMALL_CIRCLE,
+    SHAPE_SMALL_TRIANGLE,
     SHAPE_COUNT,
 } Shape_Type;
 
@@ -94,14 +97,11 @@ typedef struct {
 
 typedef enum {
     GESTURE_SQUARE,
-    GESTURE_RECTANGLE,
     GESTURE_CIRCLE,
-    GESTURE_ELLIPSE,
     GESTURE_TRIANGLE,
-    GESTURE_COPY,
-    GESTURE_CUT,
-    GESTURE_PASTE,
-    GESTURE_SCRIBBLE,
+    GESTURE_SMALL_SQUARE,
+    GESTURE_SMALL_CIRCLE,
+    GESTURE_SMALL_TRIANGLE,
     GESTURE_COUNT,
 } Gesture_Type;
 
@@ -117,6 +117,8 @@ typedef struct {
     Gesture_Type type;
     uint32_t vector_count;
     Vector2 vectors[MAX_GESTURE_VECTORS];
+    uint32_t time_fraction_count;
+    float time_fractions[MAX_GESTURE_TIME_FRACS];
 } Saved_Gesture;
 
 static struct {
@@ -263,7 +265,7 @@ bool einstein_penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_tem
             q.time_fraction = time_fraction;
             sum += time_fraction;
 
-            printf("time fraction %f\n", q.time_fraction);
+            //printf("time fraction %f\n", q.time_fraction);
 
             Vector2 r = Vector2Subtract(q.position, prev.position);
             if (is_template) r = Vector2Normalize(r);
@@ -300,8 +302,8 @@ bool einstein_penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_tem
         }
     }
 
-    printf("total time %f, sum time %f\n", total_time, sum);
-    printf("vectors and resamples count %zu\n", gesture->vectors.count);
+    //printf("total time %f, sum time %f\n", total_time, sum);
+    //printf("vectors and resamples count %zu\n", gesture->vectors.count);
 
     return true;
 }
@@ -309,17 +311,37 @@ bool einstein_penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_tem
 const char *gesture_type_to_str(Gesture_Type type)
 {
     switch (type) {
-    case GESTURE_SQUARE:    return "GESTURE_SQUARE";
-    case GESTURE_RECTANGLE: return "GESTURE_RECTANGLE";
-    case GESTURE_CIRCLE:    return "GESTURE_CIRCLE";
-    case GESTURE_ELLIPSE:   return "GESTURE_ELLIPSE";
-    case GESTURE_TRIANGLE:  return "GESTURE_TRIANGLE";
-    case GESTURE_COPY:      return "GESTURE_COPY";
-    case GESTURE_CUT:       return "GESTURE_CUT";
-    case GESTURE_PASTE:     return "GESTURE_PASTE";
-    case GESTURE_SCRIBBLE:  return "GESTURE_SCRIBBLE";
+    case GESTURE_SQUARE:         return "GESTURE_SQUARE";
+    case GESTURE_CIRCLE:         return "GESTURE_CIRCLE";
+    case GESTURE_TRIANGLE:       return "GESTURE_TRIANGLE";
+    case GESTURE_SMALL_SQUARE:   return "GESTURE_SMALL_SQUARE";
+    case GESTURE_SMALL_CIRCLE:   return "GESTURE_SMALL_CIRCLE";
+    case GESTURE_SMALL_TRIANGLE: return "GESTURE_SMALL_TRIANGLE";
     default: UNREACHABLE("gesture type to str");
     }
+}
+
+const char *shape_type_to_str(Shape_Type type)
+{
+    switch (type) {
+    case SHAPE_SQUARE:         return "Square";
+    case SHAPE_CIRCLE:         return "Circle";
+    case SHAPE_TRIANGLE:       return "Triangle";
+    case SHAPE_SMALL_SQUARE:   return "Small square";
+    case SHAPE_SMALL_CIRCLE:   return "Small circle";
+    case SHAPE_SMALL_TRIANGLE: return "Small triangle";
+    default: UNREACHABLE("shape type to str");
+    }
+}
+
+float rand_float()
+{
+    return rand()/(float)RAND_MAX;
+}
+
+Shape_Type get_random_shape()
+{
+    return rand_float()*SHAPE_COUNT;
 }
 
 void draw_side_panel()
@@ -363,6 +385,11 @@ void draw_side_panel()
 
 Shape create_shape(Shape_Type type)
 {
+    // This version of the app doesn't actually support drawing shapes it's just for testing
+    assert(type != SHAPE_SMALL_SQUARE);
+    assert(type != SHAPE_SMALL_CIRCLE);
+    assert(type != SHAPE_SMALL_TRIANGLE);
+
     Vector2 mouse_pos = GetMousePosition();
     float radius = Vector2Length(Vector2Subtract(mouse_pos, app.line_start));
     Shape shape = {
@@ -389,23 +416,6 @@ Shape create_shape(Shape_Type type)
             DrawRectangle(0, 0, shape.rect.width, shape.rect.height, shape.color);
         } EndTextureMode();
     } break;
-    case SHAPE_RECTANGLE: {
-        if (shape.rect.width < 0) {
-            shape.rect.x += shape.rect.width;
-            shape.rect.width *= -1.0;
-        }
-        if (shape.rect.height < 0) {
-            shape.rect.y += shape.rect.height;
-            shape.rect.height *= -1.0;
-        }
-        shape.rect.x += 0.5; // avoid shifting of preview shape when this reduces to an integer
-        shape.rect.y += 0.5;
-        shape.target = LoadRenderTexture(shape.rect.width, shape.rect.height);
-        BeginTextureMode(shape.target); {
-            ClearBackground(BLANK);
-            DrawRectangle(0, 0, shape.rect.width, shape.rect.height, shape.color);
-        } EndTextureMode();
-    } break;
     case SHAPE_CIRCLE: {
         shape.radius0 = radius;
         shape.position = app.line_start;
@@ -425,36 +435,6 @@ Shape create_shape(Shape_Type type)
                 .y = shape.rect.height/2,
             };
             DrawCircleV(center, shape.radius0, shape.color);
-        } EndTextureMode();
-    } break;
-    case SHAPE_ELLIPSE: {
-        shape.radius0 = shape.rect.width;
-        shape.radius1 = shape.rect.height;
-        shape.position = app.line_start;
-        shape.rect = (Rectangle) {
-            .x = app.line_start.x - shape.rect.width,
-            .y = app.line_start.y - shape.rect.height,
-            .width  = 2*shape.rect.width,
-            .height = 2*shape.rect.height,
-        };
-        if (shape.rect.width < 0) {
-            shape.rect.x += shape.rect.width;
-            shape.rect.width *= -1.0;
-        }
-        if (shape.rect.height < 0) {
-            shape.rect.y += shape.rect.height;
-            shape.rect.height *= -1.0;
-        }
-        shape.rect.x += 0.5; // avoid shifting of preview shape when this reduces to an integer
-        shape.rect.y += 0.5;
-        shape.target = LoadRenderTexture(shape.rect.width, shape.rect.height);
-        BeginTextureMode(shape.target); {
-            ClearBackground(BLANK);
-            Vector2 center = {
-                .x = shape.rect.width/2,
-                .y = shape.rect.height/2,
-            };
-            DrawEllipse(center.x, center.y, shape.radius0, shape.radius1, shape.color);
         } EndTextureMode();
     } break;
     case SHAPE_TRIANGLE: {
@@ -522,13 +502,13 @@ Shape create_shape_from_saved(Saved_Shape saved_shape)
             DrawRectangle(0, 0, shape.original_rect.width, shape.original_rect.height, shape.color);
         } EndTextureMode();
     } break;
-    case SHAPE_RECTANGLE: {
-        shape.target = LoadRenderTexture(shape.original_rect.width, shape.original_rect.height);
-        BeginTextureMode(shape.target); {
-            ClearBackground(BLANK);
-            DrawRectangle(0, 0, shape.original_rect.width, shape.original_rect.height, shape.color);
-        } EndTextureMode();
-    } break;
+    //case SHAPE_RECTANGLE: {
+    //    shape.target = LoadRenderTexture(shape.original_rect.width, shape.original_rect.height);
+    //    BeginTextureMode(shape.target); {
+    //        ClearBackground(BLANK);
+    //        DrawRectangle(0, 0, shape.original_rect.width, shape.original_rect.height, shape.color);
+    //    } EndTextureMode();
+    //} break;
     case SHAPE_CIRCLE: {
         shape.target = LoadRenderTexture(shape.original_rect.width, shape.original_rect.height);
         BeginTextureMode(shape.target); {
@@ -540,17 +520,17 @@ Shape create_shape_from_saved(Saved_Shape saved_shape)
             DrawCircleV(center, shape.radius0, shape.color);
         } EndTextureMode();
     } break;
-    case SHAPE_ELLIPSE: {
-        shape.target = LoadRenderTexture(shape.original_rect.width, shape.original_rect.height);
-        BeginTextureMode(shape.target); {
-            ClearBackground(BLANK);
-            Vector2 center = {
-                .x = shape.original_rect.width/2,
-                .y = shape.original_rect.height/2,
-            };
-            DrawEllipse(center.x, center.y, shape.radius0, shape.radius1, shape.color);
-        } EndTextureMode();
-    } break;
+    //case SHAPE_ELLIPSE: {
+    //    shape.target = LoadRenderTexture(shape.original_rect.width, shape.original_rect.height);
+    //    BeginTextureMode(shape.target); {
+    //        ClearBackground(BLANK);
+    //        Vector2 center = {
+    //            .x = shape.original_rect.width/2,
+    //            .y = shape.original_rect.height/2,
+    //        };
+    //        DrawEllipse(center.x, center.y, shape.radius0, shape.radius1, shape.color);
+    //    } EndTextureMode();
+    //} break;
     case SHAPE_TRIANGLE: {
         shape.target = LoadRenderTexture(shape.original_rect.width, shape.original_rect.height);
         BeginTextureMode(shape.target); {
@@ -611,25 +591,22 @@ void draw_shape_preview()
             .height = mouse_pos.y - app.line_start.y,
         };
         if (app.preview_shape == SHAPE_SQUARE) {
-            rect.x -= radius*0.5*sqrt(2);
-            rect.y -= radius*0.5*sqrt(2);
-            rect.width = radius*sqrt(2);
+            rect.x     -= radius*0.5*sqrt(2);
+            rect.y     -= radius*0.5*sqrt(2);
+            rect.width  = radius*sqrt(2);
             rect.height = radius*sqrt(2);
         }
 
         switch (app.preview_shape) {
         case SHAPE_SQUARE:
-            DrawRectangleRec(rect, preview_color);
-        break;
-        case SHAPE_RECTANGLE:
+        case SHAPE_SMALL_SQUARE:
             DrawRectangleRec(rect, preview_color);
         break;
         case SHAPE_CIRCLE:
+        case SHAPE_SMALL_CIRCLE:
             DrawCircle(app.line_start.x, app.line_start.y, radius, preview_color);
         break;
-        case SHAPE_ELLIPSE:
-            DrawEllipse(app.line_start.x, app.line_start.y, rect.width, rect.height, preview_color);
-        break;
+        case SHAPE_SMALL_TRIANGLE:
         case SHAPE_TRIANGLE:
             app.tri_second_vert = mouse_pos;
         break;
@@ -683,9 +660,18 @@ void draw_shape_preview_icon()
 {
     Vector2 mouse_pos = GetMousePosition();
     Vector2 shape_icon = {mouse_pos.x + 25, mouse_pos.y - 10};
-    Vector2 t0 = Vector2Add(shape_icon, (Vector2){0, 25});
-    Vector2 t1 = Vector2Add(t0, (Vector2){30, 0});
-    Vector2 t2 = Vector2Add(t0, (Vector2){15, -25});
+    Vector2 v0 = {0, 25};
+    Vector2 v1 = {30, 0};
+    Vector2 v2 = {15, -25};
+
+    if (app.preview_shape == SHAPE_SMALL_TRIANGLE) {
+        v0 = Vector2Scale(v0, 0.5);
+        v1 = Vector2Scale(v1, 0.5);
+        v2 = Vector2Scale(v2, 0.5);
+    }
+    Vector2 t0 = Vector2Add(shape_icon, v0);
+    Vector2 t1 = Vector2Add(t0, v1);
+    Vector2 t2 = Vector2Add(t0, v2);
     Color preview_color = get_hovered_color_wheel_color();
 
     if (app.edit_mode == EDIT_MODE_NEW_SHAPE && app.new_shape_substate == NEW_SHAPE_SUBSTATE_PREVIEW) {
@@ -693,16 +679,19 @@ void draw_shape_preview_icon()
         case SHAPE_SQUARE:
             DrawRectangle(shape_icon.x, shape_icon.y, 25, 25, preview_color);
         break;
-        case SHAPE_RECTANGLE:
-            DrawRectangle(shape_icon.x, shape_icon.y, 50, 25, preview_color);
+        case SHAPE_SMALL_SQUARE:
+            DrawRectangle(shape_icon.x, shape_icon.y, 12, 12, preview_color);
         break;
         case SHAPE_CIRCLE:
             DrawCircle(shape_icon.x + 13, shape_icon.y + 13, 13, preview_color);
         break;
-        case SHAPE_ELLIPSE:
-            DrawEllipse(shape_icon.x + 26, shape_icon.y + 13, 26, 13, preview_color);
+        case SHAPE_SMALL_CIRCLE:
+            DrawCircle(shape_icon.x + 13, shape_icon.y + 13, 5, preview_color);
         break;
         case SHAPE_TRIANGLE:
+            DrawTriangle(t0, t1, t2, preview_color);
+        break;
+        case SHAPE_SMALL_TRIANGLE:
             DrawTriangle(t0, t1, t2, preview_color);
         break;
         default:
@@ -801,6 +790,23 @@ float score(Draw_Gesture gesture_template, Draw_Gesture gesture)
     return score;
 }
 
+float score_einstein(Draw_Gesture gesture_template, Draw_Gesture gesture)
+{
+    float score = 0;
+    
+    size_t count = MIN(gesture_template.vectors.count, gesture.vectors.count);
+
+    for (size_t i = 0; i < count; i++) {
+        Vector2 a              = gesture_template.vectors.items[i];
+        Vector2 b              = gesture.vectors.items[i];
+        float time_frac_a      = gesture_template.resamples.items[i].time_fraction;
+        float time_frac_b      = gesture.resamples.items[i].time_fraction;
+        float time_score = 1.0 - fabsf(time_frac_a - time_frac_b);
+        score += Vector2DotProduct(a, b)*time_score;
+    }
+    return score;
+}
+
 void configure_ui()
 {
     app.panel.color      = GRAY;
@@ -829,6 +835,13 @@ void configure_app()
                 for (size_t j = 0; j < saved_templates[i].vector_count && j < MAX_GESTURE_VECTORS; j++) {
                     Vector2 v = saved_templates[i].vectors[j];
                     da_append(&app.gesture_templates[i].vectors, v);
+                }
+                //printf("%s\n", gesture_type_to_str(i));
+                for (size_t j = 0; j < saved_templates[i].time_fraction_count && j < MAX_GESTURE_TIME_FRACS; j++) {
+                    float time_fraction = saved_templates[i].time_fractions[j];
+                    Sample s = {.time_fraction = time_fraction};
+                    //printf("    time_frac %f\n", time_fraction);
+                    da_append(&app.gesture_templates[i].resamples, s);
                 }
             }
             printf("successfully loaded template from %s\n", GESTURE_TEMPLATE_FILE);
@@ -954,6 +967,20 @@ Color viridis_color(float value)
     return lerp_color(lut[idx0], lut[idx1], v);
 }
 
+enum {
+    STUDY_STATE_PRACTICE,
+    STUDY_STATE_TESTING,
+    STUDY_STATE_DONE,
+    STUDY_STATE_COUNT,
+} study_state = 0;
+
+void draw_text_centered(const char *text, int x, int y)
+{
+    int font_size = 42;
+    int width = MeasureText(text, font_size);
+    DrawText(text, x - width/2, y-font_size/2, font_size, BLACK);
+}
+
 int main(int argc, char **argv)
 {
     const int width  = 800;
@@ -983,19 +1010,32 @@ int main(int argc, char **argv)
         size_t capacity;
     } clicked_shapes = {0};
 
+    Shape_Type shape_to_match = 0;
+    app.new_shape_substate = NEW_SHAPE_SUBSTATE_GESTURE;
+    bool matched_correctly = true;
+    int match_count = 0;
+
     while(!WindowShouldClose()) {
         Vector2 mouse_pos = GetMousePosition();
         bool on_color_wheel = CheckCollisionPointCircle(mouse_pos, app.panel.color_wheel.center, app.panel.color_wheel.radius);
         bool on_canvas = !on_color_wheel;
+
+        on_canvas = true; // always on canvas because we don't have color wheel
+
         float wheel = GetMouseWheelMove();
 
+        if (IsKeyPressed(KEY_O)) printf("%s\n", shape_type_to_str(get_random_shape()));
+        if (IsKeyPressed(KEY_SPACE)) {
+            study_state = (study_state + 1)%STUDY_STATE_COUNT;
+            
+            if (study_state == STUDY_STATE_DONE) printf("TODO: save the stats\n");
+        }
         if (IsKeyPressed(KEY_T) && !IsKeyDown(KEY_LEFT_CONTROL)) {
             app.training = true;
             app.gesture_training_index = (app.gesture_training_index + 1)%GESTURE_COUNT;
             printf("ready to train %s\n", gesture_type_to_str(app.gesture_training_index));
         }
         if (IsKeyPressed(KEY_T) && IsKeyDown(KEY_LEFT_CONTROL)) {
-            TODO("this needs to incorporate time");
             String_Builder sb = {0};
             Saved_Gesture saved_templates[GESTURE_COUNT] = {0};
             da_resize(&sb, sizeof(saved_templates));
@@ -1006,6 +1046,11 @@ int main(int argc, char **argv)
                 for (size_t j = 0; j < g.vectors.count; j++) {
                     saved_templates[i].vectors[j] = g.vectors.items[j];
                 }
+                saved_templates[i].time_fraction_count = (uint32_t)g.resamples.count;
+                for (size_t j = 0; j < g.resamples.count; j++) {
+                    saved_templates[i].time_fractions[j] = g.resamples.items[j].time_fraction;
+                }
+
             }
             memcpy(sb.items, saved_templates, sb.count);
             if (!nob_write_entire_file(GESTURE_TEMPLATE_FILE, sb.items, sb.count)) return 1;
@@ -1028,8 +1073,24 @@ int main(int argc, char **argv)
                 Draw_Gesture *g = &app.gesture_templates[app.gesture_training_index];
                 g->vectors.count = 0;
                 g->resamples.count = 0;
-                penny_pincher(&app.samples, g, app.training);
+                //penny_pincher(&app.samples, g, app.training);
+                einstein_penny_pincher(&app.samples, g, app.training);
+
+                if (app.gesture_training_index == GESTURE_CIRCLE ||
+                    app.gesture_training_index == GESTURE_TRIANGLE) {
+                    Draw_Gesture square_gesture = app.gesture_templates[GESTURE_SQUARE];
+                    g->vectors = square_gesture.vectors; // memory leak, don't care
+                }
+                if (app.gesture_training_index == GESTURE_SMALL_CIRCLE ||
+                    app.gesture_training_index == GESTURE_SMALL_TRIANGLE) {
+                    Draw_Gesture small_square_gesture = app.gesture_templates[GESTURE_SMALL_SQUARE];
+                    g->vectors = small_square_gesture.vectors; // memory leak, don't care
+                }
+
                 app.training = false;
+
+                //app.new_shape_substate = NEW_SHAPE_SUBSTATE_PREVIEW;
+                //app.samples.count = 0;
             } else {
                 app.current_gesture.vectors.count = 0;
                 app.current_gesture.resamples.count = 0;
@@ -1039,32 +1100,44 @@ int main(int argc, char **argv)
                 float highest_score = -FLT_MAX;
                 Gesture_Type gt = 0;
                 for (int i = 0; i < GESTURE_COUNT; i++) {
-                    float s = score(app.gesture_templates[i], app.current_gesture);
+                    //float s = score(app.gesture_templates[i], app.current_gesture);
+                    float s = score_einstein(app.gesture_templates[i], app.current_gesture);
+                    printf("    score for %s is %f\n", gesture_type_to_str(i), s);
                     if (s > highest_score) {
                         highest_score = s;
                         gt = i;
                     }
                 }
 
-                printf("chose gesture %s\n", gesture_type_to_str(gt));
+                //printf("chose gesture %s\n", gesture_type_to_str(gt));
+                Shape_Type matched_shape = (Shape_Type)gt;
+                if (matched_shape == shape_to_match) {
+                    printf("Correct, shape %s\n", shape_type_to_str(matched_shape));
+                    matched_correctly = true;
+                    match_count++;
+                } else {
+                    printf("Incorrect, shape %s, but matched %s\n",
+                           shape_type_to_str(shape_to_match), shape_type_to_str(matched_shape));
+                    matched_correctly = false;
+                }
+
+                if (study_state == STUDY_STATE_TESTING) shape_to_match = get_random_shape();
+                else                                    shape_to_match = (shape_to_match + 1)%SHAPE_COUNT;
 
                 if (on_canvas) {
 
                     switch (gt) {
-                    case GESTURE_SQUARE:    app.preview_shape = SHAPE_SQUARE;    break;
-                    case GESTURE_RECTANGLE: app.preview_shape = SHAPE_RECTANGLE; break;
-                    case GESTURE_CIRCLE:    app.preview_shape = SHAPE_CIRCLE;    break;
-                    case GESTURE_ELLIPSE:   app.preview_shape = SHAPE_ELLIPSE;   break;
-                    case GESTURE_TRIANGLE:  app.preview_shape = SHAPE_TRIANGLE;  break;
-                    case GESTURE_COPY:      app.copy   = true; break;
-                    case GESTURE_CUT:       app.cut    = true; break;
-                    case GESTURE_PASTE:     app.paste  = true; break;
-                    case GESTURE_SCRIBBLE:  app.delete = true; break;
+                    case GESTURE_SQUARE:          app.preview_shape = SHAPE_SQUARE;         break;
+                    case GESTURE_CIRCLE:          app.preview_shape = SHAPE_CIRCLE;         break;
+                    case GESTURE_TRIANGLE:        app.preview_shape = SHAPE_TRIANGLE;       break;
+                    case GESTURE_SMALL_SQUARE:    app.preview_shape = SHAPE_SMALL_SQUARE;   break;
+                    case GESTURE_SMALL_CIRCLE:    app.preview_shape = SHAPE_SMALL_CIRCLE;   break;
+                    case GESTURE_SMALL_TRIANGLE:  app.preview_shape = SHAPE_SMALL_TRIANGLE; break;
                     default: break; // if gesture wasn't a shape then don't do anything here
                     }
                 }
                 // TODO: handle case when we want to change the value of the color wheel
-                app.new_shape_substate = NEW_SHAPE_SUBSTATE_PREVIEW;
+                //app.new_shape_substate = NEW_SHAPE_SUBSTATE_PREVIEW;
                 app.samples.count = 0;
             }
         }
@@ -1457,7 +1530,7 @@ int main(int argc, char **argv)
             if (app.edit_mode == EDIT_MODE_SELECT)
                 draw_highlighted_shape_edit_widgets();
 
-            draw_side_panel();
+            //draw_side_panel();
 
             if (app.edit_mode == EDIT_MODE_NEW_SHAPE && !app.skip_preview) {
                 draw_shape_preview();
@@ -1477,7 +1550,6 @@ int main(int argc, char **argv)
                 }
 
                 if (1) { // this will show the resample points
-                    //for (size_t i = 0; i < app.current_gesture.resamples.count; i++) {
                     for (size_t i = 0; i < app.current_gesture.resamples.count; i++) {
                         float time_fraction = app.current_gesture.resamples.items[i].time_fraction;
                         Vector2 start = app.current_gesture.resamples.items[i].position;
@@ -1490,6 +1562,24 @@ int main(int argc, char **argv)
                         DrawLineV(start, end, BLACK);
                     }
                 }
+            }
+
+            DrawText(TextFormat("shape to match: %s", shape_type_to_str(shape_to_match)), 10, 10, 42, BLACK);
+            DrawText(TextFormat("%s (%d/50)", matched_correctly ? "match" : "mismatch", match_count),
+                     10, 10+42, 42, matched_correctly ? GREEN : RED);
+
+            Vector2 study_state_text_pos = {10, GetScreenHeight()-45};
+            switch (study_state) {
+            case STUDY_STATE_PRACTICE:
+                DrawText("study state: practice", study_state_text_pos.x, study_state_text_pos.y, 42, BLACK);
+            break;    
+            case STUDY_STATE_TESTING:
+                DrawText("study state: testing", study_state_text_pos.x, study_state_text_pos.y, 42, BLACK);
+            break;
+            case STUDY_STATE_DONE:
+                DrawText("study state: done", study_state_text_pos.x, study_state_text_pos.y, 42, BLACK);
+            break;
+            default: UNREACHABLE("test state unreachable");
             }
         } EndDrawing();
 
