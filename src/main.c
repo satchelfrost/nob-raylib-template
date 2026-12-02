@@ -1012,7 +1012,7 @@ void draw_text_centered(const char *text, int x, int y)
     DrawText(text, x - width/2, y-font_size/2, font_size, BLACK);
 }
 
-#define TEST_COUNT 10
+#define TEST_COUNT 50
 
 int main(int argc, char **argv)
 {
@@ -1145,15 +1145,17 @@ int main(int argc, char **argv)
 
                 //printf("chose gesture %s\n", gesture_type_to_str(gt));
                 Gesture_Type matched_shape = gt;
-                if (study_state != STUDY_STATE_PRACTICE) {
-                    if (matched_shape == gesture_to_match) {
+                if (matched_shape == gesture_to_match) {
+                    if (study_state != STUDY_STATE_PRACTICE) {
                         printf("Correct, shape %s\n", gesture_type_to_str(matched_shape));
-                        matched_correctly = true;
-                    } else {
+                    }
+                    matched_correctly = true;
+                } else {
+                    if (study_state != STUDY_STATE_PRACTICE) {
                         printf("Incorrect, shape %s, but matched %s\n",
                                 gesture_type_to_str(gesture_to_match), gesture_type_to_str(matched_shape));
-                        matched_correctly = false;
                     }
+                    matched_correctly = false;
                 }
 
                 if (study_state == STUDY_STATE_TESTING) {
