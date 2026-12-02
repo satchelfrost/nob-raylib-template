@@ -1,0 +1,402 @@
+    score for GESTURE_UP_LEFT is 123.892868
+    score for GESTURE_UP_MIDDLE is 123.003189
+    score for GESTURE_UP_RIGHT is 124.567627
+    score for GESTURE_DOWN_LEFT is -26.303028
+    score for GESTURE_DOWN_MIDDLE is -27.271582
+    score for GESTURE_DOWN_RIGHT is -26.845379
+Correct, shape GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -38.473309
+    score for GESTURE_UP_MIDDLE is -37.411015
+    score for GESTURE_UP_RIGHT is -38.603600
+    score for GESTURE_DOWN_LEFT is 104.831360
+    score for GESTURE_DOWN_MIDDLE is 106.899506
+    score for GESTURE_DOWN_RIGHT is 107.044373
+Correct, shape GESTURE_DOWN_RIGHT
+    score for GESTURE_UP_LEFT is 122.193153
+    score for GESTURE_UP_MIDDLE is 121.325790
+    score for GESTURE_UP_RIGHT is 122.754608
+    score for GESTURE_DOWN_LEFT is -31.019728
+    score for GESTURE_DOWN_MIDDLE is -32.352261
+    score for GESTURE_DOWN_RIGHT is -31.447144
+Correct, shape GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -26.378666
+    score for GESTURE_UP_MIDDLE is -25.991814
+    score for GESTURE_UP_RIGHT is -26.795353
+    score for GESTURE_DOWN_LEFT is 116.710091
+    score for GESTURE_DOWN_MIDDLE is 120.087532
+    score for GESTURE_DOWN_RIGHT is 119.036865
+Correct, shape GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is -33.249184
+    score for GESTURE_UP_MIDDLE is -33.195240
+    score for GESTURE_UP_RIGHT is -33.578812
+    score for GESTURE_DOWN_LEFT is 116.688095
+    score for GESTURE_DOWN_MIDDLE is 119.070038
+    score for GESTURE_DOWN_RIGHT is 118.409943
+Correct, shape GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is -26.808249
+    score for GESTURE_UP_MIDDLE is -25.926464
+    score for GESTURE_UP_RIGHT is -27.221432
+    score for GESTURE_DOWN_LEFT is 112.863243
+    score for GESTURE_DOWN_MIDDLE is 115.664040
+    score for GESTURE_DOWN_RIGHT is 114.702019
+Incorrect, shape GESTURE_DOWN_RIGHT, but matched GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is 124.539711
+    score for GESTURE_UP_MIDDLE is 127.135246
+    score for GESTURE_UP_RIGHT is 125.414551
+    score for GESTURE_DOWN_LEFT is -9.885055
+    score for GESTURE_DOWN_MIDDLE is -11.080919
+    score for GESTURE_DOWN_RIGHT is -10.435540
+Correct, shape GESTURE_UP_MIDDLE
+    score for GESTURE_UP_LEFT is 116.245941
+    score for GESTURE_UP_MIDDLE is 114.711212
+    score for GESTURE_UP_RIGHT is 116.914566
+    score for GESTURE_DOWN_LEFT is -8.156395
+    score for GESTURE_DOWN_MIDDLE is -9.039653
+    score for GESTURE_DOWN_RIGHT is -7.723930
+Correct, shape GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -33.665501
+    score for GESTURE_UP_MIDDLE is -32.970905
+    score for GESTURE_UP_RIGHT is -33.793713
+    score for GESTURE_DOWN_LEFT is 111.900215
+    score for GESTURE_DOWN_MIDDLE is 114.260185
+    score for GESTURE_DOWN_RIGHT is 113.667870
+Correct, shape GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is 108.073151
+    score for GESTURE_UP_MIDDLE is 107.399513
+    score for GESTURE_UP_RIGHT is 109.578339
+    score for GESTURE_DOWN_LEFT is -6.935125
+    score for GESTURE_DOWN_MIDDLE is -9.358586
+    score for GESTURE_DOWN_RIGHT is -7.996865
+Incorrect, shape GESTURE_UP_MIDDLE, but matched GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -47.289722
+    score for GESTURE_UP_MIDDLE is -45.655365
+    score for GESTURE_UP_RIGHT is -46.794216
+    score for GESTURE_DOWN_LEFT is 118.524315
+    score for GESTURE_DOWN_MIDDLE is 116.637077
+    score for GESTURE_DOWN_RIGHT is 116.735229
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is 120.114174
+    score for GESTURE_UP_MIDDLE is 118.218796
+    score for GESTURE_UP_RIGHT is 120.330910
+    score for GESTURE_DOWN_LEFT is -19.863234
+    score for GESTURE_DOWN_MIDDLE is -21.398027
+    score for GESTURE_DOWN_RIGHT is -20.206947
+Correct, shape GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -35.933765
+    score for GESTURE_UP_MIDDLE is -34.492573
+    score for GESTURE_UP_RIGHT is -35.423878
+    score for GESTURE_DOWN_LEFT is 106.214577
+    score for GESTURE_DOWN_MIDDLE is 105.485352
+    score for GESTURE_DOWN_RIGHT is 105.172333
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is 120.130928
+    score for GESTURE_UP_MIDDLE is 119.159447
+    score for GESTURE_UP_RIGHT is 119.973053
+    score for GESTURE_DOWN_LEFT is -17.622339
+    score for GESTURE_DOWN_MIDDLE is -18.987030
+    score for GESTURE_DOWN_RIGHT is -18.373684
+Incorrect, shape GESTURE_UP_RIGHT, but matched GESTURE_UP_LEFT
+    score for GESTURE_UP_LEFT is -36.137447
+    score for GESTURE_UP_MIDDLE is -34.460419
+    score for GESTURE_UP_RIGHT is -35.420822
+    score for GESTURE_DOWN_LEFT is 112.933479
+    score for GESTURE_DOWN_MIDDLE is 111.664551
+    score for GESTURE_DOWN_RIGHT is 111.645187
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is -44.164860
+    score for GESTURE_UP_MIDDLE is -43.428120
+    score for GESTURE_UP_RIGHT is -44.735081
+    score for GESTURE_DOWN_LEFT is 116.505966
+    score for GESTURE_DOWN_MIDDLE is 119.344345
+    score for GESTURE_DOWN_RIGHT is 118.668068
+Incorrect, shape GESTURE_DOWN_RIGHT, but matched GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is -44.899906
+    score for GESTURE_UP_MIDDLE is -43.737160
+    score for GESTURE_UP_RIGHT is -45.213409
+    score for GESTURE_DOWN_LEFT is 126.751396
+    score for GESTURE_DOWN_MIDDLE is 130.225967
+    score for GESTURE_DOWN_RIGHT is 128.624832
+Incorrect, shape GESTURE_DOWN_RIGHT, but matched GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is -53.791710
+    score for GESTURE_UP_MIDDLE is -52.385532
+    score for GESTURE_UP_RIGHT is -53.034752
+    score for GESTURE_DOWN_LEFT is 120.750641
+    score for GESTURE_DOWN_MIDDLE is 118.301926
+    score for GESTURE_DOWN_RIGHT is 118.133232
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is -36.729935
+    score for GESTURE_UP_MIDDLE is -37.822224
+    score for GESTURE_UP_RIGHT is -36.363255
+    score for GESTURE_DOWN_LEFT is 115.836685
+    score for GESTURE_DOWN_MIDDLE is 118.392715
+    score for GESTURE_DOWN_RIGHT is 117.451714
+Correct, shape GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is 116.559990
+    score for GESTURE_UP_MIDDLE is 112.540329
+    score for GESTURE_UP_RIGHT is 114.868706
+    score for GESTURE_DOWN_LEFT is -18.571707
+    score for GESTURE_DOWN_MIDDLE is -19.946266
+    score for GESTURE_DOWN_RIGHT is -18.789631
+Correct, shape GESTURE_UP_LEFT
+    score for GESTURE_UP_LEFT is -39.652344
+    score for GESTURE_UP_MIDDLE is -37.657402
+    score for GESTURE_UP_RIGHT is -39.372787
+    score for GESTURE_DOWN_LEFT is 111.729576
+    score for GESTURE_DOWN_MIDDLE is 110.754227
+    score for GESTURE_DOWN_RIGHT is 110.306129
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is 107.499512
+    score for GESTURE_UP_MIDDLE is 103.726776
+    score for GESTURE_UP_RIGHT is 105.824081
+    score for GESTURE_DOWN_LEFT is -15.770584
+    score for GESTURE_DOWN_MIDDLE is -17.164150
+    score for GESTURE_DOWN_RIGHT is -15.961761
+Correct, shape GESTURE_UP_LEFT
+    score for GESTURE_UP_LEFT is 120.690399
+    score for GESTURE_UP_MIDDLE is 124.061821
+    score for GESTURE_UP_RIGHT is 121.950211
+    score for GESTURE_DOWN_LEFT is -16.827190
+    score for GESTURE_DOWN_MIDDLE is -18.683723
+    score for GESTURE_DOWN_RIGHT is -17.865385
+Correct, shape GESTURE_UP_MIDDLE
+    score for GESTURE_UP_LEFT is 103.551888
+    score for GESTURE_UP_MIDDLE is 100.033730
+    score for GESTURE_UP_RIGHT is 101.994179
+    score for GESTURE_DOWN_LEFT is -12.340909
+    score for GESTURE_DOWN_MIDDLE is -13.549840
+    score for GESTURE_DOWN_RIGHT is -12.459393
+Correct, shape GESTURE_UP_LEFT
+    score for GESTURE_UP_LEFT is -32.384678
+    score for GESTURE_UP_MIDDLE is -32.960381
+    score for GESTURE_UP_RIGHT is -32.575222
+    score for GESTURE_DOWN_LEFT is 121.105598
+    score for GESTURE_DOWN_MIDDLE is 121.622673
+    score for GESTURE_DOWN_RIGHT is 121.907623
+Incorrect, shape GESTURE_DOWN_MIDDLE, but matched GESTURE_DOWN_RIGHT
+    score for GESTURE_UP_LEFT is 118.472763
+    score for GESTURE_UP_MIDDLE is 114.411430
+    score for GESTURE_UP_RIGHT is 116.622345
+    score for GESTURE_DOWN_LEFT is -14.812028
+    score for GESTURE_DOWN_MIDDLE is -16.286167
+    score for GESTURE_DOWN_RIGHT is -15.008988
+Correct, shape GESTURE_UP_LEFT
+    score for GESTURE_UP_LEFT is 117.037262
+    score for GESTURE_UP_MIDDLE is 116.567673
+    score for GESTURE_UP_RIGHT is 119.052132
+    score for GESTURE_DOWN_LEFT is -25.224720
+    score for GESTURE_DOWN_MIDDLE is -26.071363
+    score for GESTURE_DOWN_RIGHT is -25.836424
+Correct, shape GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is 118.360634
+    score for GESTURE_UP_MIDDLE is 114.353889
+    score for GESTURE_UP_RIGHT is 116.066841
+    score for GESTURE_DOWN_LEFT is -17.814842
+    score for GESTURE_DOWN_MIDDLE is -18.267313
+    score for GESTURE_DOWN_RIGHT is -17.710773
+Correct, shape GESTURE_UP_LEFT
+    score for GESTURE_UP_LEFT is 116.735336
+    score for GESTURE_UP_MIDDLE is 112.893822
+    score for GESTURE_UP_RIGHT is 114.440285
+    score for GESTURE_DOWN_LEFT is -11.033166
+    score for GESTURE_DOWN_MIDDLE is -12.212518
+    score for GESTURE_DOWN_RIGHT is -11.313514
+Correct, shape GESTURE_UP_LEFT
+    score for GESTURE_UP_LEFT is -43.445488
+    score for GESTURE_UP_MIDDLE is -42.585102
+    score for GESTURE_UP_RIGHT is -43.768555
+    score for GESTURE_DOWN_LEFT is 111.083778
+    score for GESTURE_DOWN_MIDDLE is 113.922844
+    score for GESTURE_DOWN_RIGHT is 112.890099
+Incorrect, shape GESTURE_DOWN_RIGHT, but matched GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is 104.349823
+    score for GESTURE_UP_MIDDLE is 104.504761
+    score for GESTURE_UP_RIGHT is 105.116333
+    score for GESTURE_DOWN_LEFT is -8.062567
+    score for GESTURE_DOWN_MIDDLE is -8.414192
+    score for GESTURE_DOWN_RIGHT is -8.003504
+Incorrect, shape GESTURE_UP_MIDDLE, but matched GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -38.583099
+    score for GESTURE_UP_MIDDLE is -37.200249
+    score for GESTURE_UP_RIGHT is -38.317089
+    score for GESTURE_DOWN_LEFT is 104.455925
+    score for GESTURE_DOWN_MIDDLE is 103.467514
+    score for GESTURE_DOWN_RIGHT is 103.274063
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is -30.798204
+    score for GESTURE_UP_MIDDLE is -29.588791
+    score for GESTURE_UP_RIGHT is -31.006435
+    score for GESTURE_DOWN_LEFT is 95.474655
+    score for GESTURE_DOWN_MIDDLE is 98.157043
+    score for GESTURE_DOWN_RIGHT is 97.098099
+Incorrect, shape GESTURE_DOWN_RIGHT, but matched GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is -30.991407
+    score for GESTURE_UP_MIDDLE is -29.821831
+    score for GESTURE_UP_RIGHT is -30.748356
+    score for GESTURE_DOWN_LEFT is 112.334526
+    score for GESTURE_DOWN_MIDDLE is 110.271675
+    score for GESTURE_DOWN_RIGHT is 110.105339
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is 118.130272
+    score for GESTURE_UP_MIDDLE is 118.168518
+    score for GESTURE_UP_RIGHT is 119.607414
+    score for GESTURE_DOWN_LEFT is -19.933784
+    score for GESTURE_DOWN_MIDDLE is -21.012842
+    score for GESTURE_DOWN_RIGHT is -20.673981
+Incorrect, shape GESTURE_UP_MIDDLE, but matched GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -34.773136
+    score for GESTURE_UP_MIDDLE is -33.583031
+    score for GESTURE_UP_RIGHT is -34.715637
+    score for GESTURE_DOWN_LEFT is 103.700577
+    score for GESTURE_DOWN_MIDDLE is 102.693466
+    score for GESTURE_DOWN_RIGHT is 102.498108
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is -31.415144
+    score for GESTURE_UP_MIDDLE is -30.378946
+    score for GESTURE_UP_RIGHT is -31.399399
+    score for GESTURE_DOWN_LEFT is 101.509987
+    score for GESTURE_DOWN_MIDDLE is 99.676491
+    score for GESTURE_DOWN_RIGHT is 99.748611
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is 105.449776
+    score for GESTURE_UP_MIDDLE is 105.155724
+    score for GESTURE_UP_RIGHT is 106.474937
+    score for GESTURE_DOWN_LEFT is -20.873035
+    score for GESTURE_DOWN_MIDDLE is -22.933222
+    score for GESTURE_DOWN_RIGHT is -21.861895
+Correct, shape GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -35.076920
+    score for GESTURE_UP_MIDDLE is -34.221180
+    score for GESTURE_UP_RIGHT is -35.422028
+    score for GESTURE_DOWN_LEFT is 107.759720
+    score for GESTURE_DOWN_MIDDLE is 111.017883
+    score for GESTURE_DOWN_RIGHT is 109.735313
+Incorrect, shape GESTURE_DOWN_RIGHT, but matched GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is 123.449448
+    score for GESTURE_UP_MIDDLE is 124.777435
+    score for GESTURE_UP_RIGHT is 125.011414
+    score for GESTURE_DOWN_LEFT is -12.808625
+    score for GESTURE_DOWN_MIDDLE is -12.821593
+    score for GESTURE_DOWN_RIGHT is -12.878479
+Incorrect, shape GESTURE_UP_MIDDLE, but matched GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -32.353237
+    score for GESTURE_UP_MIDDLE is -31.827524
+    score for GESTURE_UP_RIGHT is -32.851646
+    score for GESTURE_DOWN_LEFT is 113.506241
+    score for GESTURE_DOWN_MIDDLE is 116.410820
+    score for GESTURE_DOWN_RIGHT is 115.130722
+Correct, shape GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is -33.117950
+    score for GESTURE_UP_MIDDLE is -31.971964
+    score for GESTURE_UP_RIGHT is -32.706745
+    score for GESTURE_DOWN_LEFT is 109.765701
+    score for GESTURE_DOWN_MIDDLE is 108.143570
+    score for GESTURE_DOWN_RIGHT is 108.163933
+Correct, shape GESTURE_DOWN_LEFT
+    score for GESTURE_UP_LEFT is -30.954275
+    score for GESTURE_UP_MIDDLE is -30.480415
+    score for GESTURE_UP_RIGHT is -31.405405
+    score for GESTURE_DOWN_LEFT is 119.672928
+    score for GESTURE_DOWN_MIDDLE is 122.059700
+    score for GESTURE_DOWN_RIGHT is 121.379593
+Correct, shape GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is 117.327484
+    score for GESTURE_UP_MIDDLE is 116.671806
+    score for GESTURE_UP_RIGHT is 118.182762
+    score for GESTURE_DOWN_LEFT is -23.711590
+    score for GESTURE_DOWN_MIDDLE is -24.612898
+    score for GESTURE_DOWN_RIGHT is -24.195683
+Correct, shape GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -37.658894
+    score for GESTURE_UP_MIDDLE is -37.411282
+    score for GESTURE_UP_RIGHT is -37.814743
+    score for GESTURE_DOWN_LEFT is 112.451492
+    score for GESTURE_DOWN_MIDDLE is 114.581711
+    score for GESTURE_DOWN_RIGHT is 113.751945
+Incorrect, shape GESTURE_DOWN_RIGHT, but matched GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is 124.105659
+    score for GESTURE_UP_MIDDLE is 128.102249
+    score for GESTURE_UP_RIGHT is 125.432503
+    score for GESTURE_DOWN_LEFT is -9.766188
+    score for GESTURE_DOWN_MIDDLE is -11.416020
+    score for GESTURE_DOWN_RIGHT is -10.509532
+Correct, shape GESTURE_UP_MIDDLE
+    score for GESTURE_UP_LEFT is 127.389954
+    score for GESTURE_UP_MIDDLE is 126.475403
+    score for GESTURE_UP_RIGHT is 128.387482
+    score for GESTURE_DOWN_LEFT is -16.129627
+    score for GESTURE_DOWN_MIDDLE is -17.876604
+    score for GESTURE_DOWN_RIGHT is -16.972040
+Correct, shape GESTURE_UP_RIGHT
+    score for GESTURE_UP_LEFT is -38.074142
+    score for GESTURE_UP_MIDDLE is -38.769577
+    score for GESTURE_UP_RIGHT is -37.926323
+    score for GESTURE_DOWN_LEFT is 122.580208
+    score for GESTURE_DOWN_MIDDLE is 124.767998
+    score for GESTURE_DOWN_RIGHT is 124.144241
+Correct, shape GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is -40.415562
+    score for GESTURE_UP_MIDDLE is -39.735695
+    score for GESTURE_UP_RIGHT is -40.637760
+    score for GESTURE_DOWN_LEFT is 114.202324
+    score for GESTURE_DOWN_MIDDLE is 116.831566
+    score for GESTURE_DOWN_RIGHT is 115.499352
+Incorrect, shape GESTURE_DOWN_RIGHT, but matched GESTURE_DOWN_MIDDLE
+    score for GESTURE_UP_LEFT is 118.190536
+    score for GESTURE_UP_MIDDLE is 114.600693
+    score for GESTURE_UP_RIGHT is 115.879517
+    score for GESTURE_DOWN_LEFT is -14.421294
+    score for GESTURE_DOWN_MIDDLE is -14.855844
+    score for GESTURE_DOWN_RIGHT is -14.386645
+Correct, shape GESTURE_UP_LEFT
+printing data points
+0, match = yes, expected = GESTURE_UP_RIGHT, received = GESTURE_UP_RIGHT
+1, match = yes, expected = GESTURE_DOWN_RIGHT, received = GESTURE_DOWN_RIGHT
+2, match = yes, expected = GESTURE_UP_RIGHT, received = GESTURE_UP_RIGHT
+3, match = yes, expected = GESTURE_DOWN_MIDDLE, received = GESTURE_DOWN_MIDDLE
+4, match = yes, expected = GESTURE_DOWN_MIDDLE, received = GESTURE_DOWN_MIDDLE
+5, match = no, expected = GESTURE_DOWN_RIGHT, received = GESTURE_DOWN_MIDDLE
+6, match = yes, expected = GESTURE_UP_MIDDLE, received = GESTURE_UP_MIDDLE
+7, match = yes, expected = GESTURE_UP_RIGHT, received = GESTURE_UP_RIGHT
+8, match = yes, expected = GESTURE_DOWN_MIDDLE, received = GESTURE_DOWN_MIDDLE
+9, match = no, expected = GESTURE_UP_MIDDLE, received = GESTURE_UP_RIGHT
+10, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+11, match = yes, expected = GESTURE_UP_RIGHT, received = GESTURE_UP_RIGHT
+12, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+13, match = no, expected = GESTURE_UP_RIGHT, received = GESTURE_UP_LEFT
+14, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+15, match = no, expected = GESTURE_DOWN_RIGHT, received = GESTURE_DOWN_MIDDLE
+16, match = no, expected = GESTURE_DOWN_RIGHT, received = GESTURE_DOWN_MIDDLE
+17, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+18, match = yes, expected = GESTURE_DOWN_MIDDLE, received = GESTURE_DOWN_MIDDLE
+19, match = yes, expected = GESTURE_UP_LEFT, received = GESTURE_UP_LEFT
+20, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+21, match = yes, expected = GESTURE_UP_LEFT, received = GESTURE_UP_LEFT
+22, match = yes, expected = GESTURE_UP_MIDDLE, received = GESTURE_UP_MIDDLE
+23, match = yes, expected = GESTURE_UP_LEFT, received = GESTURE_UP_LEFT
+24, match = no, expected = GESTURE_DOWN_MIDDLE, received = GESTURE_DOWN_RIGHT
+25, match = yes, expected = GESTURE_UP_LEFT, received = GESTURE_UP_LEFT
+26, match = yes, expected = GESTURE_UP_RIGHT, received = GESTURE_UP_RIGHT
+27, match = yes, expected = GESTURE_UP_LEFT, received = GESTURE_UP_LEFT
+28, match = yes, expected = GESTURE_UP_LEFT, received = GESTURE_UP_LEFT
+29, match = no, expected = GESTURE_DOWN_RIGHT, received = GESTURE_DOWN_MIDDLE
+30, match = no, expected = GESTURE_UP_MIDDLE, received = GESTURE_UP_RIGHT
+31, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+32, match = no, expected = GESTURE_DOWN_RIGHT, received = GESTURE_DOWN_MIDDLE
+33, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+34, match = no, expected = GESTURE_UP_MIDDLE, received = GESTURE_UP_RIGHT
+35, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+36, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+37, match = yes, expected = GESTURE_UP_RIGHT, received = GESTURE_UP_RIGHT
+38, match = no, expected = GESTURE_DOWN_RIGHT, received = GESTURE_DOWN_MIDDLE
+39, match = no, expected = GESTURE_UP_MIDDLE, received = GESTURE_UP_RIGHT
+40, match = yes, expected = GESTURE_DOWN_MIDDLE, received = GESTURE_DOWN_MIDDLE
+41, match = yes, expected = GESTURE_DOWN_LEFT, received = GESTURE_DOWN_LEFT
+42, match = yes, expected = GESTURE_DOWN_MIDDLE, received = GESTURE_DOWN_MIDDLE
+43, match = yes, expected = GESTURE_UP_RIGHT, received = GESTURE_UP_RIGHT
+44, match = no, expected = GESTURE_DOWN_RIGHT, received = GESTURE_DOWN_MIDDLE
+45, match = yes, expected = GESTURE_UP_MIDDLE, received = GESTURE_UP_MIDDLE
+46, match = yes, expected = GESTURE_UP_RIGHT, received = GESTURE_UP_RIGHT
+47, match = yes, expected = GESTURE_DOWN_MIDDLE, received = GESTURE_DOWN_MIDDLE
+48, match = no, expected = GESTURE_DOWN_RIGHT, received = GESTURE_DOWN_MIDDLE
+49, match = yes, expected = GESTURE_UP_LEFT, received = GESTURE_UP_LEFT
+SCORE: 72.000000%
