@@ -1616,14 +1616,20 @@ int main(int argc, char **argv)
                 }
 
                 if (1) { // this will show the resample points
-                    float total_time = get_path_time(app.current_gesture.resamples);
+                    float max_time = -FLT_MAX;
+                    float min_time =  FLT_MAX;
+                    for (size_t i = 0; i < app.current_gesture.resamples.count; i++) {
+                        float f = app.current_gesture.resamples.items[i].time_fraction;
+                        if (f < min_time) min_time = f;
+                        if (f > max_time) max_time = f;
+                    }
                     for (size_t i = 0; i < app.current_gesture.resamples.count; i++) {
                         float time_fraction = app.current_gesture.resamples.items[i].time_fraction;
                         Vector2 start = app.current_gesture.resamples.items[i].position;
                         //Color c = ColorFromHSV(360*(time_fraction)+270, 1.0, 1.0);
-                        Color c = ColorFromHSV(360*(time_fraction/total_time), 1.0, 1.0);
-                        //Color c = plasma_color(time_fraction);
-                        //Color c = viridis_color(time_fraction/total_time);
+                        //Color c = ColorFromHSV(360*(time_fraction/(max_time - min_time)), 1.0, 1.0);
+                        //Color c = plasma_color(time_fraction/(max_time-min_time));
+                        Color c = viridis_color(time_fraction/(max_time-min_time));
                         c.a = 200;
                         DrawCircleV(start, 5, c);
                         //Vector2 end = Vector2Add(start, Vector2Scale(app.current_gesture.vectors.items[i], 1));
