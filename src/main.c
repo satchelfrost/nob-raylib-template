@@ -251,6 +251,7 @@ bool einstein_penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_tem
     float I = get_path_length(*samples)/(RESAMPLE_COUNT - 1);
     float D = 0.0f;
     float total_time = get_path_time(*samples);
+    float It = total_time/(RESAMPLE_COUNT - 1);
     float Dt = 0.0f;
     Sample prev = samples->items[0];
     da_append(&gesture->resamples, prev);
@@ -266,7 +267,8 @@ bool einstein_penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_tem
         float dt = s1.timestamp - s0.timestamp;
         float scale_factor   = (I-D)/d;
         float adjusted_time  = dt*scale_factor;
-        float time_fraction = (Dt + adjusted_time)/total_time;
+        //float time_fraction = (Dt + adjusted_time)/total_time;
+        float time_fraction = (Dt + adjusted_time)/It;
         if ((D + d) >= I || i == samples->count - 1) {
             Sample q = {0};
             q.position  = Vector2Add(s0.position, Vector2Scale(diff, scale_factor));
@@ -1123,7 +1125,7 @@ int main(int argc, char **argv)
                 app.training = false;
 
                 //app.new_shape_substate = NEW_SHAPE_SUBSTATE_PREVIEW;
-                //app.samples.count = 0;
+                app.samples.count = 0;
             } else {
                 app.current_gesture.vectors.count = 0;
                 app.current_gesture.resamples.count = 0;
@@ -1614,12 +1616,14 @@ int main(int argc, char **argv)
                 }
 
                 if (1) { // this will show the resample points
+                    float total_time = get_path_time(app.current_gesture.resamples);
                     for (size_t i = 0; i < app.current_gesture.resamples.count; i++) {
                         float time_fraction = app.current_gesture.resamples.items[i].time_fraction;
                         Vector2 start = app.current_gesture.resamples.items[i].position;
-                        Color c = ColorFromHSV(360*(time_fraction)+270, 1.0, 1.0);
+                        //Color c = ColorFromHSV(360*(time_fraction)+270, 1.0, 1.0);
+                        Color c = ColorFromHSV(360*(time_fraction/total_time), 1.0, 1.0);
                         //Color c = plasma_color(time_fraction);
-                        //Color c = viridis_color(time_fraction);
+                        //Color c = viridis_color(time_fraction/total_time);
                         c.a = 200;
                         DrawCircleV(start, 5, c);
                         //Vector2 end = Vector2Add(start, Vector2Scale(app.current_gesture.vectors.items[i], 1));

@@ -13,13 +13,20 @@ def stdev(values):
         sum += (v-m)*(v-m)
     return math.sqrt(sum/(len(values)-1))
 
+#data_files = [
+#    "test0.txt",
+#    "test1.txt",
+#    "test2.txt",
+#    "test3.txt",
+#    "test4.txt",
+#    "test5.txt",
+#]
+
 data_files = [
-    "test0.txt",
-    "test1.txt",
-    "test2.txt",
-    "test3.txt",
-    "test4.txt",
-    "test5.txt",
+    "new0.txt",
+    "new1.txt",
+    "new2.txt",
+    "new3.txt",
 ]
 
 files_lines = []
