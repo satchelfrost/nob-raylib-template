@@ -251,7 +251,7 @@ bool einstein_penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_tem
     float I = get_path_length(*samples)/(RESAMPLE_COUNT - 1);
     float D = 0.0f;
     float total_time = get_path_time(*samples);
-    float It = total_time/(RESAMPLE_COUNT - 1);
+    //float It = total_time/(RESAMPLE_COUNT - 1);
     float Dt = 0.0f;
     Sample prev = samples->items[0];
     da_append(&gesture->resamples, prev);
@@ -268,7 +268,8 @@ bool einstein_penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_tem
         float scale_factor   = (I-D)/d;
         float adjusted_time  = dt*scale_factor;
         //float time_fraction = (Dt + adjusted_time)/total_time;
-        float time_fraction = (Dt + adjusted_time)/It;
+        float time_fraction = (Dt + adjusted_time);
+        //float time_fraction = (Dt + adjusted_time)/It;
         if ((D + d) >= I || i == samples->count - 1) {
             Sample q = {0};
             q.position  = Vector2Add(s0.position, Vector2Scale(diff, scale_factor));
@@ -313,7 +314,7 @@ bool einstein_penny_pincher(Samples *samples, Draw_Gesture *gesture, bool is_tem
         }
     }
 
-    //printf("total time %f, sum time %f\n", total_time, sum);
+    printf("total time %f, sum time %f\n", total_time, sum);
     //printf("vectors and resamples count %zu\n", gesture->vectors.count);
 
     return true;
